@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Muhammad Haneef B A — Cybersecurity researcher focused on vulnerability assessment and penetration testing of web applications and REST APIs. Simple In/Out Bug Reporter Hall of Fame 2026. Based in Bengaluru, India." />
+    <link rel="icon" href="data:," />
+    <title>Muhammad Haneef B A — Cybersecurity &amp; VAPT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f7f8f7;
+        --surface: #ffffff;
+        --ink: #16211c;
+        --ink-2: #47554e;
+        --ink-3: #71807a;
+        --line: #dde3df;
+        --accent: #0e6b4f;
+        --accent-dark: #0a513c;
+        --accent-soft: #e6f1ec;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+        font-size: 16.5px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+      a { color: var(--accent); }
+      ::selection { background: var(--accent-soft); }
+
+      /* ---------- Nav ---------- */
+      nav {
+        position: sticky; top: 0; z-index: 10;
+        background: rgba(247, 248, 247, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        max-width: 960px; margin: 0 auto; padding: 0 24px;
+        height: 60px; display: flex; align-items: center; gap: 28px;
+      }
+      .monogram {
+        font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 15px;
+        color: var(--surface); background: var(--accent);
+        width: 36px; height: 36px; border-radius: 9px;
+        display: grid; place-items: center; text-decoration: none; flex: none;
+      }
+      .nav-links { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+      .nav-links a {
+        color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500;
+        padding: 8px 12px; border-radius: 8px; min-height: 36px;
+        display: inline-flex; align-items: center;
+        transition: color 0.15s, background 0.15s;
+      }
+      .nav-links a:hover { color: var(--ink); background: var(--accent-soft); }
+      .nav-links a.active { color: var(--accent-dark); background: var(--accent-soft); }
+      .nav-links a.nav-cta {
+        color: var(--surface); background: var(--ink); margin-left: 8px; padding: 8px 16px;
+      }
+      .nav-links a.nav-cta:hover { background: var(--accent-dark); color: var(--surface); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 76px 0 64px; }
+      .hero-role {
+        font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 500;
+        color: var(--accent); margin: 0 0 18px;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .hero-role::before {
+        content: ""; width: 26px; height: 2px; background: var(--accent); flex: none;
+      }
+      h1 {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: clamp(42px, 7.5vw, 68px);
+        font-weight: 600; line-height: 1.08; letter-spacing: -0.01em;
+        margin: 0 0 20px;
+      }
+      .hero-sub {
+        font-size: clamp(18px, 2.6vw, 21px); color: var(--ink-2);
+        max-width: 620px; margin: 0 0 14px; line-height: 1.55;
+      }
+      .hero-loc {
+        color: var(--ink-3); font-size: 15.5px; margin: 0 0 34px;
+        display: flex; align-items: center; gap: 7px;
+      }
+      .hero-loc svg { flex: none; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 46px; padding: 10px 22px; border-radius: 10px;
+        font-size: 15.5px; font-weight: 600; text-decoration: none;
+        border: 1px solid transparent; cursor: pointer;
+        font-family: inherit; transition: background 0.15s, border-color 0.15s, color 0.15s;
+      }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-dark); }
+      .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--accent); color: var(--accent-dark); }
+      .btn svg { flex: none; }
+
+      .facts {
+        margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line);
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+      }
+      .fact dt {
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+        color: var(--ink-3); margin: 0 0 4px;
+      }
+      .fact dd { margin: 0; font-weight: 600; font-size: 16px; line-height: 1.4; }
+      .fact dd a {
+        color: inherit; text-decoration: none;
+        border-bottom: 2px solid var(--accent-soft);
+        transition: color 0.15s, border-color 0.15s;
+      }
+      .fact dd a:hover { color: var(--accent-dark); border-bottom-color: var(--accent); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 64px 0 8px; scroll-margin-top: 72px; }
+      h2 {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: clamp(28px, 4vw, 34px); font-weight: 600;
+        margin: 0 0 8px; letter-spacing: -0.01em;
+      }
+      .section-intro { color: var(--ink-2); max-width: 640px; margin: 0 0 36px; }
+      .about-text { max-width: 680px; }
+      .about-text p { margin: 0 0 18px; color: var(--ink-2); font-size: 17px; }
+      .about-text p strong { color: var(--ink); font-weight: 600; }
+
+      /* Skills */
+      .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .skill-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 26px 28px;
+      }
+      .skill-card.wide { grid-column: 1 / -1; }
+      .skill-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+      .skill-card p { margin: 0 0 16px; color: var(--ink-2); font-size: 15px; }
+      .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+      .chips li {
+        font-family: "IBM Plex Mono", monospace; font-size: 13.5px;
+        background: var(--bg); border: 1px solid var(--line);
+        padding: 5px 12px; border-radius: 999px; color: var(--ink);
+      }
+      .skill-list { list-style: none; margin: 0; padding: 0; }
+      .skill-list li {
+        padding: 7px 0 7px 22px; position: relative; color: var(--ink-2); font-size: 15.5px;
+      }
+      .skill-list li::before {
+        content: ""; position: absolute; left: 2px; top: 16px;
+        width: 7px; height: 7px; border-radius: 2px; background: var(--accent);
+      }
+      .skill-list li strong { color: var(--ink); font-weight: 600; }
+
+      /* Experience timeline */
+      .timeline { position: relative; margin: 0; padding: 0; list-style: none; }
+      .timeline::before {
+        content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px;
+        width: 2px; background: var(--line);
+      }
+      .timeline > li { position: relative; padding: 0 0 40px 40px; }
+      .timeline > li:last-child { padding-bottom: 8px; }
+      .timeline > li::before {
+        content: ""; position: absolute; left: 0; top: 7px;
+        width: 16px; height: 16px; border-radius: 50%;
+        background: var(--surface); border: 3px solid var(--accent);
+      }
+      .job-head {
+        display: flex; flex-wrap: wrap; align-items: baseline;
+        gap: 4px 16px; margin-bottom: 4px;
+      }
+      .job-head h3 { margin: 0; font-size: 19px; font-weight: 600; }
+      .job-org { color: var(--accent-dark); font-weight: 600; }
+      .job-date {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-3);
+        margin-left: auto; white-space: nowrap;
+      }
+      .job-points { margin: 8px 0 0; padding-left: 20px; color: var(--ink-2); }
+      .job-points li { margin-bottom: 6px; }
+      .job-points li::marker { color: var(--accent); }
+
+      /* Recognition */
+      .hof-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 32px;
+        display: flex; gap: 24px; align-items: flex-start;
+      }
+      .hof-icon {
+        width: 52px; height: 52px; border-radius: 13px; flex: none;
+        background: var(--accent-soft); color: var(--accent-dark);
+        display: grid; place-items: center;
+      }
+      .hof-body { flex: 1; min-width: 0; }
+      .hof-head {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+        margin-bottom: 6px;
+      }
+      .hof-head h3 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.35; }
+      .hof-year {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-3);
+        margin-left: auto; white-space: nowrap;
+      }
+      .hof-body p { margin: 0 0 20px; color: var(--ink-2); font-size: 15.5px; max-width: 620px; }
+
+      /* Projects */
+      .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .project {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 28px;
+        display: flex; flex-direction: column;
+      }
+      .project-icon {
+        width: 44px; height: 44px; border-radius: 11px;
+        background: var(--accent-soft); color: var(--accent-dark);
+        display: grid; place-items: center; margin-bottom: 18px;
+      }
+      .project h3 { margin: 0 0 10px; font-size: 18px; font-weight: 600; line-height: 1.35; }
+      .project p { margin: 0 0 20px; color: var(--ink-2); font-size: 15px; flex: 1; }
+      .project .chips li { font-size: 12.5px; padding: 4px 10px; }
+
+      /* Education */
+      .edu-list { list-style: none; margin: 0; padding: 0; }
+      .edu-list li {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px;
+        padding: 22px 0; border-bottom: 1px solid var(--line);
+      }
+      .edu-list li:first-child { padding-top: 6px; }
+      .edu-main { flex: 1 1 320px; }
+      .edu-main h3 { margin: 0; font-size: 17.5px; font-weight: 600; }
+      .edu-main p { margin: 2px 0 0; color: var(--ink-2); font-size: 15px; }
+      .edu-date {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-3);
+        white-space: nowrap;
+      }
+      .languages {
+        margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+      }
+      .languages span:first-child { font-weight: 600; }
+      .languages .chips li { background: var(--surface); }
+
+      /* ---------- Contact / footer ---------- */
+      .contact {
+        margin-top: 72px; background: var(--ink); color: #eef2f0;
+        border-radius: 20px; padding: 56px 48px;
+      }
+      .contact h2 { color: #fff; margin-bottom: 12px; }
+      .contact p { color: #b9c6c0; max-width: 540px; margin: 0 0 30px; font-size: 17px; }
+      .contact .btn-primary { background: #fff; color: var(--ink); }
+      .contact .btn-primary:hover { background: var(--accent-soft); }
+      .contact .btn-ghost {
+        background: transparent; color: #fff; border-color: #3d4d46;
+      }
+      .contact .btn-ghost:hover { border-color: #fff; color: #fff; }
+      .copy-row {
+        margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+        font-family: "IBM Plex Mono", monospace; font-size: 14px; color: #b9c6c0;
+      }
+      .copy-btn {
+        font-family: "IBM Plex Sans", sans-serif; font-size: 13.5px; font-weight: 600;
+        background: transparent; color: #fff; border: 1px solid #3d4d46;
+        border-radius: 8px; padding: 6px 14px; min-height: 36px; cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .copy-btn:hover { border-color: #fff; }
+      .copy-btn.copied { background: var(--accent); border-color: var(--accent); }
+
+      footer {
+        padding: 36px 0 44px; margin-top: 8px;
+        display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center;
+        color: var(--ink-3); font-size: 14px;
+      }
+      footer .foot-links { margin-left: auto; display: flex; gap: 20px; }
+      footer a {
+        color: var(--ink-2); text-decoration: none; font-weight: 500;
+        padding: 6px 0; min-height: 32px; display: inline-flex; align-items: center;
+      }
+      footer a:hover { color: var(--accent-dark); }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width: 760px) {
+        .nav-links a:not(.nav-cta) { display: none; }
+        .hero { padding: 52px 0 48px; }
+        .facts { grid-template-columns: 1fr 1fr; gap: 22px 18px; margin-top: 44px; }
+        section { padding-top: 52px; }
+        .skill-grid, .project-grid { grid-template-columns: 1fr; }
+        .job-date { margin-left: 0; width: 100%; }
+        .hof-card { padding: 26px 24px; gap: 18px; }
+        .hof-year { margin-left: 0; width: 100%; }
+        .contact { padding: 40px 26px; border-radius: 16px; }
+        .btn-row .btn { flex: 1 1 auto; justify-content: center; }
+        footer .foot-links { margin-left: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Page sections">
+      <div class="nav-inner">
+        <a class="monogram" href="#top" aria-label="Back to top">MH</a>
+        <div class="nav-links">
+          <a href="#about" data-nav="about">About</a>
+          <a href="#skills" data-nav="skills">Skills</a>
+          <a href="#experience" data-nav="experience">Experience</a>
+          <a href="#recognition" data-nav="recognition">Recognition</a>
+          <a href="#projects" data-nav="projects">Projects</a>
+          <a href="#education" data-nav="education">Education</a>
+          <a class="nav-cta" href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="wrap" id="top">
+      <!-- Hero -->
+      <header class="hero">
+        <p class="hero-role">Cybersecurity · Vulnerability Assessment &amp; Penetration Testing</p>
+        <h1>Muhammad Haneef&nbsp;B&nbsp;A</h1>
+        <p class="hero-sub">
+          I test web applications and REST APIs for security flaws.
+          Then I report them clearly so teams can fix them fast.
+        </p>
+        <p class="hero-loc">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Bengaluru, Karnataka, India
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:muhammedhaneefba@gmail.com">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            Email me
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/muhammedhaneef" target="_blank" rel="noopener">
+            LinkedIn
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://medium.com/@muhammedhaneefba" target="_blank" rel="noopener">
+            Medium
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/muhammedhaneefba-cmd" target="_blank" rel="noopener">
+            GitHub
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>FOCUS</dt>
+            <dd>Web &amp; API security</dd>
+          </div>
+          <div class="fact">
+            <dt>BUG BOUNTY</dt>
+            <dd>HackerOne &amp; Bugcrowd</dd>
+          </div>
+          <div class="fact">
+            <dt>RECOGNITION</dt>
+            <dd><a href="https://www.simpleinout.com/en/security" target="_blank" rel="noopener">Simple In/Out Hall of Fame 2026</a></dd>
+          </div>
+          <div class="fact">
+            <dt>LANGUAGES</dt>
+            <dd>Malayalam · English · Kannada · Hindi</dd>
+          </div>
+        </dl>
+      </header>
+
+      <!-- About -->
+      <section id="about" aria-labelledby="about-h">
+        <h2 id="about-h">About me</h2>
+        <p class="section-intro">A short note on what I do.</p>
+        <div class="about-text">
+          <p>
+            I am a <strong>cybersecurity researcher</strong>. My work is vulnerability
+            assessment and penetration testing. I mostly test web applications and
+            REST APIs. I also test network services.
+          </p>
+          <p>
+            I like manual testing. Tools help me find the surface. Then I check
+            things by hand. Login flows. Access control. Input handling.
+            Business logic. I follow the <strong>OWASP Top 10</strong> while testing.
+          </p>
+          <p>
+            Every finding gets a clear report. It has proof of concept steps.
+            It also has simple fix suggestions. I always follow responsible
+            disclosure rules.
+          </p>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" aria-labelledby="skills-h">
+        <h2 id="skills-h">Skills</h2>
+        <p class="section-intro">What I test. And the tools I use every day.</p>
+        <div class="skill-grid">
+          <div class="skill-card">
+            <h3>Application &amp; API security</h3>
+            <p>Manual testing based on the OWASP Top 10.</p>
+            <ul class="skill-list">
+              <li><strong>Web app penetration testing</strong></li>
+              <li><strong>REST API security testing</strong></li>
+              <li>XSS and SQL injection</li>
+              <li>IDOR and BOLA flaws</li>
+              <li>Authentication testing</li>
+              <li>Access control testing</li>
+              <li>Input validation checks</li>
+              <li>Business logic testing</li>
+              <li>Session and token validation</li>
+              <li>Rate limiting checks</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3>Recon &amp; testing approach</h3>
+            <p>How I work through a target.</p>
+            <ul class="skill-list">
+              <li><strong>Attack surface reconnaissance</strong></li>
+              <li>Subdomain and endpoint discovery</li>
+              <li>Manual security testing</li>
+              <li>Responsible disclosure</li>
+              <li>Proof of concept reports</li>
+              <li>Remediation guidance</li>
+              <li>Log analysis with Splunk</li>
+              <li>TCP/IP and HTTP fundamentals</li>
+            </ul>
+          </div>
+          <div class="skill-card wide">
+            <h3>Tools</h3>
+            <p>My regular toolkit for recon and testing.</p>
+            <ul class="chips">
+              <li>Burp Suite Professional</li>
+              <li>Nmap</li>
+              <li>SQLMap</li>
+              <li>Nuclei</li>
+              <li>Metasploit</li>
+              <li>ffuf</li>
+              <li>Amass</li>
+              <li>Subfinder</li>
+              <li>Katana</li>
+              <li>Gobuster</li>
+              <li>WPScan</li>
+              <li>Nessus</li>
+              <li>Wireshark</li>
+              <li>Postman</li>
+              <li>Splunk</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience" aria-labelledby="experience-h">
+        <h2 id="experience-h">Experience</h2>
+        <p class="section-intro">Bug bounty research and security internships.</p>
+        <ol class="timeline">
+          <li>
+            <div class="job-head">
+              <h3>Bug Bounty Researcher</h3>
+              <span class="job-org">HackerOne &amp; Bugcrowd</span>
+              <span class="job-date">Jan 2025 — Present</span>
+            </div>
+            <ul class="job-points">
+              <li>I test in-scope web apps and APIs. I follow program rules.</li>
+              <li>I check login flows and access control by hand.</li>
+              <li>I do recon first. Then I test the real attack surface.</li>
+              <li>I send clear reports with proof of concept and fixes.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="job-head">
+              <h3>Cyber Security Intern</h3>
+              <span class="job-org">ShadowFox</span>
+              <span class="job-date">Aug 2026 — Sep 2026</span>
+            </div>
+            <ul class="job-points">
+              <li>I worked on web and network security tasks.</li>
+              <li>I mapped attack surfaces and API routes.</li>
+              <li>I checked session and token controls.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="job-head">
+              <h3>Cyber Security Analyst Intern</h3>
+              <span class="job-org">Future Interns</span>
+              <span class="job-date">Dec 2025 — Jan 2026</span>
+            </div>
+            <ul class="job-points">
+              <li>I helped test web apps and APIs.</li>
+              <li>I wrote vulnerability assessment reports.</li>
+              <li>I improved my testing method with mentors.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="job-head">
+              <h3>Cybersecurity Intern</h3>
+              <span class="job-org">IBM Internship</span>
+              <span class="job-date">Nov 2025 — Dec 2025</span>
+            </div>
+            <ul class="job-points">
+              <li>I did recon and manual security testing.</li>
+              <li>I tested auth and input handling.</li>
+              <li>I used the OWASP Top 10 as my guide.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Recognition -->
+      <section id="recognition" aria-labelledby="recognition-h">
+        <h2 id="recognition-h">Recognition</h2>
+        <p class="section-intro">Public credit for responsible security reporting.</p>
+        <article class="hof-card">
+          <div class="hof-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </div>
+          <div class="hof-body">
+            <div class="hof-head">
+              <h3>Bug Reporter Hall of Fame — Simple In/Out</h3>
+              <span class="hof-year">2026</span>
+            </div>
+            <p>
+              I am listed in Simple In/Out&rsquo;s 2026 Bug Reporter Hall of Fame
+              for my security report. The company thanks its bug reporters
+              there for helping keep the product safe.
+            </p>
+            <a class="btn btn-ghost" href="https://www.simpleinout.com/en/security" target="_blank" rel="noopener">
+              View Hall of Fame
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" aria-labelledby="projects-h">
+        <h2 id="projects-h">Projects</h2>
+        <p class="section-intro">Hands-on security work I have done.</p>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Web Application Penetration Testing</h3>
+            <p>
+              I tested web apps for XSS and SQL injection. I also checked IDOR
+              flaws and broken access control. Each finding had proof of
+              concept and fix steps.
+            </p>
+            <ul class="chips">
+              <li>Burp Suite</li>
+              <li>Nmap</li>
+              <li>ffuf</li>
+              <li>SQLMap</li>
+              <li>Nuclei</li>
+            </ul>
+          </article>
+          <article class="project">
+            <div class="project-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+            </div>
+            <h3>REST API Security Testing</h3>
+            <p>
+              I tested APIs for broken authentication and BOLA flaws. I also
+              checked mass assignment and rate limiting. Most checks were
+              manual.
+            </p>
+            <ul class="chips">
+              <li>Burp Suite</li>
+              <li>Postman</li>
+              <li>Manual testing</li>
+            </ul>
+          </article>
+          <article class="project">
+            <div class="project-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Bug Bounty Research</h3>
+            <p>
+              I do recon on public programs. I find subdomains and hidden
+              endpoints. Then I test them and report real findings through
+              responsible disclosure.
+            </p>
+            <ul class="chips">
+              <li>Amass</li>
+              <li>Subfinder</li>
+              <li>Katana</li>
+              <li>ffuf</li>
+              <li>Gobuster</li>
+              <li>Nuclei</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section id="education" aria-labelledby="education-h">
+        <h2 id="education-h">Education &amp; training</h2>
+        <p class="section-intro">Where I learned security.</p>
+        <ul class="edu-list">
+          <li>
+            <div class="edu-main">
+              <h3>Bug Bounty Hunter (BBH)</h3>
+              <p>RedTeam Hacker Academy, Kochi</p>
+            </div>
+            <span class="edu-date">2024 — 2025</span>
+          </li>
+          <li>
+            <div class="edu-main">
+              <h3>Advanced Diploma in Cyber Defense (ADCD)</h3>
+              <p>RedTeam Hacker Academy, Kochi</p>
+            </div>
+            <span class="edu-date">2024 — 2025</span>
+          </li>
+          <li>
+            <div class="edu-main">
+              <h3>12th Grade, PCMB</h3>
+              <p>Cauvery College, Virajpet</p>
+            </div>
+            <span class="edu-date">2023 — 2024</span>
+          </li>
+        </ul>
+        <div class="languages">
+          <span>Languages</span>
+          <ul class="chips">
+            <li>Malayalam</li>
+            <li>English</li>
+            <li>Kannada</li>
+            <li>Hindi</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" aria-labelledby="contact-h" style="padding-top: 0;">
+        <div class="contact">
+          <h2 id="contact-h">Let&rsquo;s connect.</h2>
+          <p>
+            Want to talk about a security role? Send me an email.
+            I will reply soon.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="mailto:muhammedhaneefba@gmail.com">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              Email me
+            </a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/muhammedhaneef" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-ghost" href="https://medium.com/@muhammedhaneefba" target="_blank" rel="noopener">Medium</a>
+            <a class="btn btn-ghost" href="https://github.com/muhammedhaneefba-cmd" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <div class="copy-row">
+            <span id="email-text">muhammedhaneefba@gmail.com</span>
+            <button class="copy-btn" id="copy-email" type="button">Copy email</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>© 2026 Muhammad Haneef B A · Bengaluru, India</span>
+        <div class="foot-links">
+          <a href="mailto:muhammedhaneefba@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/muhammedhaneef" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://medium.com/@muhammedhaneefba" target="_blank" rel="noopener">Medium</a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        // Copy email button
+        var btn = document.getElementById("copy-email");
+        var email = document.getElementById("email-text").textContent.trim();
+        btn.addEventListener("click", function () {
+          function done() {
+            btn.textContent = "Copied";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = "Copy email";
+              btn.classList.remove("copied");
+            }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done, function () {
+              fallback();
+            });
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = email;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) { /* leave label as-is */ }
+            document.body.removeChild(ta);
+          }
+        });
+
+        // Highlight the nav link for the section in view
+        var links = {};
+        document.querySelectorAll("[data-nav]").forEach(function (a) {
+          links[a.getAttribute("data-nav")] = a;
+        });
+        if ("IntersectionObserver" in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && links[entry.target.id]) {
+                Object.keys(links).forEach(function (k) {
+                  links[k].classList.toggle("active", k === entry.target.id);
+                });
+              }
+            });
+          }, { rootMargin: "-30% 0px -60% 0px" });
+          ["about", "skills", "experience", "recognition", "projects", "education"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) observer.observe(el);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
